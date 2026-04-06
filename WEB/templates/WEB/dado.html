@@ -1,0 +1,47 @@
+{% extends "WEB/base.html" %}
+{% load bootstrap5 %}
+
+{% block content %}
+<div class="container mt-5">
+    <!-- Card do tópico -->
+    <div class="card shadow-sm mb-4">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">Tópico: {{ dado }}</h4>
+        </div>
+        <div class="card-body">
+            <p class="mb-3">
+                <a href="{% url 'new_entry' dado.id %}" class="btn btn-success">
+                    <i class="bi bi-plus-circle"></i> Adicionar nova anotação
+                </a>
+            </p>
+
+            <h5 class="mb-3">Entradas:</h5>
+
+            <!-- Lista de entradas -->
+            <ul class="list-group">
+                {% for entry in entries %}
+                    <li class="list-group-item">
+                        <div class="d-flex justify-content-between align-items-center">
+                            <small class="text-muted">
+                                {{ entry.data_added|date:"d/m/Y H:i" }}
+                            </small>
+                            <a href="{% url 'edit_entry' entry.id %}" class="btn btn-sm btn-outline-primary">
+                                Editar
+                            </a>
+                            <a href="{% url 'deletar' entry.id %}" class="btn btn-sm btn-outline-primary">
+                                Deletar
+                            </a>"
+
+                        </div>
+                        <p class="mt-2">{{ entry.texto|linebreaks }}</p>
+                    </li>
+                {% empty %}
+                    <li class="list-group-item text-center text-muted">
+                        Não há registro
+                    </li>
+                {% endfor %}
+            </ul>
+        </div>
+    </div>
+</div>
+{% endblock content %}
