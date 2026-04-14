@@ -31,6 +31,10 @@
                             <a href="{% url 'deletar' entry.id %}" class="btn btn-sm btn-outline-primary">
                                 Deletar
                             </a>"
+                            <a href="{% url 'exportar_pdf' entry.pk %}" class="btn btn-secondary">
+                                Exportar como PDF
+                            </a>
+
 
                         </div>
                         <p class="mt-2">{{ entry.texto|linebreaks }}</p>

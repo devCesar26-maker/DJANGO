@@ -5,6 +5,7 @@ __pycache__/
 *.pot
 *.py~
 *.swp
+*.env
 .DS_Store
 /staticfiles/
 /media/

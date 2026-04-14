@@ -4,7 +4,7 @@ import logging
 
 logger = logging.getLogger(__name__)
 
-ALLOWED_IPS = ['179.48.125.169']  # ajuste conforme necessário
+ALLOWED_IPS = ['127.0.0.1']  # ajuste conforme necessário
 ADMIN_PREFIX = '/admin'  # ou leia de settings se você customizar
 
 class RestrictAdminMiddleware:

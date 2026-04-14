@@ -9,6 +9,12 @@ https://docs.djangoproject.com/en/5.2/topics/settings/
 For the full list of settings and their values, see
 https://docs.djangoproject.com/en/5.2/ref/settings/
 """
+import os
+from dotenv import load_dotenv
+load_dotenv()
+
+CHAVE_SECRETA=os.getenv('CHAVE_SECRETA')
+
 
 from pathlib import Path
 
@@ -20,7 +26,7 @@ BASE_DIR = Path(__file__).resolve().parent.parent
 # See https://docs.djangoproject.com/en/5.2/howto/deployment/checklist/
 
 # SECURITY WARNING: keep the secret key used in production secret!
-SECRET_KEY = 'django-insecure-k(q(_cknqd%db(p*jqzypt5eaviqcpqk!kom6xn%@bxn2ey25d'
+SECRET_KEY = CHAVE_SECRETA
 
 # SECURITY WARNING: don't run with debug turned on in production!
 DEBUG = True
@@ -38,7 +44,6 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     'WEB',
-    'users',
     'bootstrap5', 
     'django.contrib.sites', 
     'allauth', 
@@ -46,23 +51,27 @@ INSTALLED_APPS = [
     'allauth.socialaccount', 
     'allauth.socialaccount.providers.google', 
 ]
-SITE_ID = 1
+SITE_ID =1
 
-# Redirecionamentos após login/logout
+
+SOCIALACCOUNT_AUTO_SIGNUP = True            # já definido por você
+ACCOUNT_EMAIL_VERIFICATION = 'none'    # ou "none" se quiser pular verificação por email
+ACCOUNT_EMAIL_REQUIRED = True
+ACCOUNT_USERNAME_REQUIRED = True
+
+
 LOGIN_REDIRECT_URL = '/'
 LOGOUT_REDIRECT_URL = '/'
 
 ACCOUNT_AUTHENTICATION_METHOD = 'username_email'
 
-ACCOUNT_EMAIL_REQUIRED = True
-ACCOUNT_USERNAME_REQUIRED = True
+
 ACCOUNT_SIGNUP_PASSWORD_ENTER_TWICE = True
-ACCOUNT_EMAIL_VERIFICATION = 'optional'
+
 # Backends de autenticação
 
 ACCOUNT_UNIQUE_EMAIL=True
-SOCIALACCOUNT_AUTO_SIGNUP=True
-SOCIALACCOUNT_EMAIL_VERIFICATION=True
+
 AUTHENTICATION_BACKENDS = [
     'django.contrib.auth.backends.ModelBackend', 
     'allauth.account.auth_backends.AuthenticationBackend', 
@@ -124,11 +133,11 @@ WSGI_APPLICATION = 'WEB_DJANGO.wsgi.application'
 DATABASES = {
     'default': {
         'ENGINE': 'django.db.backends.postgresql',
-        'NAME': 'Web',
-        'USER': 'postgres', 
-        'PASSWORD': 'CESAR26', 
-        'HOST': 'localhost', 
-        'PORT': '5432', 
+        'NAME': os.getenv('DB_NAME'),
+        'USER': os.getenv('DB_USER'), 
+        'PASSWORD': os.getenv('DB_PASSWORD'), 
+        'HOST': os.getenv('DB_HOST'), 
+        'PORT': os.getenv('DB_PORT'), 
     }
 }
 

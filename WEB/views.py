@@ -1,10 +1,13 @@
 from django.shortcuts import render, get_object_or_404, redirect
 from .models import Dados, Entry
 from .forms import DadoForm, EntryForm
-from django.http import HttpResponseRedirect, Http404
+from django.http import HttpResponseRedirect, Http404, HttpResponse
 from django.urls import reverse
 from django.contrib.auth.decorators import login_required
 from django.core.paginator import Paginator
+from django.template.loader import render_to_string
+from weasyprint import HTML
+
 
 
 def index(request):
@@ -113,3 +116,13 @@ def deletar_entrada(request, entry_id):
         return redirect("dados")
     context={"entrada":entrada}
     return render(request, "WEB/confirmar_delete.html", context)
+
+
+def exportar_pdf(request, pk):
+    entry = get_object_or_404(Entry, pk=pk)
+    html = render_to_string("WEB/pdf_template.html", {"entry": entry})
+    pdf = HTML(string=html).write_pdf()
+
+    response = HttpResponse(pdf, content_type="application/pdf")
+    response["Content-Disposition"] = f'attachment; filename=entrada_{entry.pk}.pdf'
+    return response
